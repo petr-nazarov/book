@@ -1,0 +1,10 @@
+{{ define "main" }}
+<h1>Welcome to my homepage</h1>
+{{ .Content }}
+
+
+{{ range .Pages }}
+<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+{{ end }}
+
+{{ end }}

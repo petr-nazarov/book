@@ -1,0 +1,32 @@
+<nav 
+  class="bg-white w-64 p-4 overflow-y-auto border-r h-full 
+         transition-all duration-300 ease-in-out transform
+         absolute top-0 left-0
+         md:static md:translate-x-0 md:opacity-100 
+"
+  :class="mobileMenuOpen ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'"
+  >
+  <ul class="space-y-4">
+
+    {{ range .Site.Menus.main }}
+    {{ if not .HasChildren }}
+        <li>
+          <a href="{{ .URL }}" class="text-sm font-medium text-gray-900 hover:underline"> {{ .Name }}</a>
+    </li>
+    {{end }}
+
+    {{ if .HasChildren }}
+    <li>
+      <details class="group" x-data="{'open': false}" @click="open=!open">
+        <summary class="text-sm font-medium text-gray-900 cursor-pointer">{{ .Name}}</summary>
+        <ul class="mt-2 ml-4 space-y-1" x-show="open" x-transition>
+          {{ range .Children }}
+          <li><a href="{{ .URL }}" class="text-gray-700 hover:underline text-sm">{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </details>
+    </li>
+    {{ end }}
+    {{end}}
+  </ul>
+</nav>

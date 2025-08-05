@@ -1,0 +1,33 @@
+# Hugo build output
+/public/
+/resources/_gen/
+/assets/js/bundle.js
+hugo_stats.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# IDEs and editors
+.idea/
+.vscode/
+*.sw?
+
+# Dependency folders
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Backup files
+*.bak
+*.tmp
+*~
+
+# Hugo modules (optional, if used)
+.hugo_build.lock
+/go.sum
+/go.mod
+
+
+content/*

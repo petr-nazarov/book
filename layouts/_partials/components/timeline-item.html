@@ -1,0 +1,26 @@
+      <div class="timeline__element page-break-avoid" data-aos="fade-up">
+        <div class="timeline__dot"></div>
+        <div class="timeline__right">
+          <a href="{{ .link }}" target="_blank">
+            <h4 class="timeline__title"> {{ .title }}
+              {{ with .link }}
+              <img class="inline relative -top-1 print:hidden" src="https://s2.svgbox.net/hero-solid.svg?ic=external-link" width="12"
+                height="12" />
+              {{end}}
+          </a>
+          </h4>
+          <h5 class="timeline__subtitle"> {{ .subtitle }}</h5>
+          <p class="timeline__date"> {{ .date }}</p>
+          <ul class="timeline__tasks">
+            {{ range .tasks}}
+            <li class="timeline__tasks-element">
+              - {{ . }}
+
+            </li>
+            {{ end }}
+
+
+          </ul>
+        </div>
+      </div>
+

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}" dir="{{ or site.Language.LanguageDirection `ltr` }}">
+
+<head>
+  {{ partial "head.html" . }}
+</head>
+
+<body class="h-full flex flex-col" x-data="{mobileMenuOpen:false}">
+
+  {{ partial "header.html" . }}
+
+  <div class="flex flex-1 overflow-hidden md:h-full">
+
+    <!-- Sidebar -->
+    {{ partial "menu.html" . }}
+    <!-- Main content -->
+    <main class="flex-1 overflow-y-auto p-6">
+      <article class="prose max-w-none">
+        {{ block "main" . }}
+        <p>This is the default content.</p>
+        {{ end }}
+      </article>
+    </main>
+  </div>
+
+</body>
+
+</html>
